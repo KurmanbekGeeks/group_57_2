@@ -1,5 +1,4 @@
 import flet as ft 
-from datetime import datetime
 
 def main(page: ft.Page):
     page.title = "Моё первое приложение на Flet"
@@ -25,13 +24,30 @@ def main(page: ft.Page):
         print(greeting_text.value)
         page.update()
 
+    def clear_history(_):
+        print(f"old - {greeting_history}")
+        greeting_history.clear()
+        print(f"new - {greeting_history}")
+        history_text.value = 'История приветствий:'
+        page.update()
+
+    def theme_mod(_):
+        if page.theme_mode == ft.ThemeMode.LIGHT:
+            page.theme_mode = ft.ThemeMode.DARK
+        else:
+            page.theme_mode = ft.ThemeMode.LIGHT
+        page.update()
+
     name_input = ft.TextField(label='Введите имя', on_submit=on_button_click)
 
     greet_button = ft.ElevatedButton("send", on_click=on_button_click, icon=ft.Icons.SEND)
-    greet_button_text = ft.TextButton("send", on_click=on_button_click)
-    greet_button_icon = ft.IconButton(icon=ft.Icons.SEND_TIME_EXTENSION, on_click=on_button_click, tooltip="Иконка отправить")
+    # greet_button_text = ft.TextButton("send", on_click=on_button_click)
+    # greet_button_icon = ft.IconButton(icon=ft.Icons.SEND_TIME_EXTENSION, on_click=on_button_click, tooltip="Иконка отправить")
+    clear_button = ft.IconButton(icon=ft.Icons.CLEAR, on_click=clear_history)
 
-    page.add(greeting_text, name_input, greet_button, greet_button_text,greet_button_icon, history_text)
+    theme_button = ft.IconButton(icon=ft.Icons.BRIGHTNESS_6, on_click=theme_mod)
+
+    page.add(greeting_text, name_input, greet_button, clear_button, theme_button, history_text)
 
 
 ft.app(target=main)
